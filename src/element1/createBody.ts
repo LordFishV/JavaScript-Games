@@ -1,4 +1,4 @@
-import { MeshBuilder, TransformNode, StandardMaterial, Scene, Color3 } from "@babylonjs/core";
+import { MeshBuilder, TransformNode, StandardMaterial, Scene } from "@babylonjs/core";
 import type { CelestialBody } from "./interfaces";
 import { createStandardMaterial } from "../shared/createMaterial";
 
