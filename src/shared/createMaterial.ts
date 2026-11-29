@@ -82,6 +82,7 @@ function getTexture(scene: Scene, info: MaterialOptions, suffix: TextureType | "
     scene
   );
   texture.vScale = -1;
+  texture.uScale = -1;
 
   return texture;
 }
