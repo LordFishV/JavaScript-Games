@@ -52,11 +52,11 @@ export default async function createScene(engine: Engine) {
 
   // ---------- physics objects ----------
    const boxTypes: PhysicsObjectOptions[] = [
-    { name: "box", mass: 1 },
+    { name: "plank", mass: 1 }
   ];
 
   const boxes = Array.from({ length: 100 }, (_, i) => // length equals the amount of boxes to spawn
-    createPhysicsObject(scene, "assets/element3/", boxTypes[i % boxTypes.length])
+    createPhysicsObject(scene, boxTypes[i % boxTypes.length])
   );
 
 // ---------- animations ----------
@@ -64,11 +64,11 @@ const find = (word: string) =>
   player.animationGroups.find((g) => g.name.toLowerCase().includes(word));
 
 const animations: Record<PlayerState, AnimationGroup | undefined> = {
-  idle: find("clone of idle"),
-  walk: find("clone of walk"),
-  run: find("clone of run"),
-  jump: find("clone of jump"),
-  falling: find("clone of fall"),
+  idle:     find("clone of idle"),
+  walk:     find("clone of walk"),
+  run:      find("clone of run"),
+  jump:     find("clone of jump"),
+  falling:  find("clone of fall"),
 };
 
 // ---------- player state ----------

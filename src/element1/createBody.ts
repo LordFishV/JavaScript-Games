@@ -55,8 +55,8 @@ export default function createBody(scene: Scene, info: BodyOptions): CelestialBo
     hasSpecular: info.hasSpecular,
   });
 
-
   groundMesh.material = groundMaterial;
+
 
     let cloudMesh;
   if (info.hasClouds) {

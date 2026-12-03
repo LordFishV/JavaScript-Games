@@ -47,7 +47,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
   //              and is the one that casts the shadows.
   // ===================================================================
   const sunPoint = new PointLight("sunPoint", Vector3.Zero(), scene);
-  sunPoint.intensity = 1.5; // TODO: tune to taste
+  sunPoint.intensity = 1.5;
 
   const sunLight = new DirectionalLight("sunLight", new Vector3(1, 0, 0), scene); // real direction is set every frame
   sunLight.intensity = 1.5;

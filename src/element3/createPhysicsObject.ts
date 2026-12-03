@@ -1,6 +1,6 @@
 import { MeshBuilder, PhysicsAggregate, PhysicsShapeType } from "@babylonjs/core";
 import type { Scene } from "@babylonjs/core";
-import { createPbrMaterial } from "../shared/createMaterial";
+import { createStandardMaterial } from "../shared/createMaterial";
 
 export interface PhysicsObjectOptions {
   name: string;
@@ -11,21 +11,21 @@ export interface PhysicsObjectOptions {
 
 export default function createPhysicsObject(
   scene: Scene,
-  textureLocation: string,
   info: PhysicsObjectOptions,
 ) {
   const mesh = MeshBuilder.CreateBox(info.name, { size: 1 }, scene);
   // start above the ground so it falls (y of at least 2 avoids spawning inside the ground)
   mesh.position.set(Math.random() * 10, 2 + Math.random() * 8, Math.random() * 10);
 
-  const mat = createPbrMaterial(scene, {
+  const mat = createStandardMaterial(scene, {
     name: info.name,
-    textureLocation, // Uses "assets/element3/" passed from createScene
+    textureLocation: "assets/element3/",
     textureName: info.name,
     textureType: ".webp",
     textureTypes: {
-      normal: ".png",
-    }
+      normal: ".png"
+    },
+    hasNormal: true,
   });
 
   mesh.material = mat;
