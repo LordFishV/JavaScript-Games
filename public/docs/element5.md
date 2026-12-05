@@ -44,7 +44,6 @@ The trip itself has five steps:
 5. Switch the active scene and fade back in.
 
 ## How the car is built
-
 ```ts
 export function createCar(
   scene: Scene,
