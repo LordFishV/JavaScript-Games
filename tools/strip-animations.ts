@@ -1,4 +1,5 @@
-// File is for removing animations from glb files, these files are non player files so assets that are static on screen.
+// Made with AI, Only effects animations.
+// Removes animations from .glb files
 
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";

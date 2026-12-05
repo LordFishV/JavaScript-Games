@@ -1,41 +1,71 @@
-import type { Scene, Camera } from "@babylonjs/core";
-
-export type SceneName = "scene1" | "scene2";
-
-export interface ManagedScene {
-  scene: Scene;
-  camera?: Camera; // set only if the scene has a camera the player controls
-}
+import type { Scene } from "@babylonjs/core";
+import type { ManagedScene, SceneName } from "./interfaces";
 
 export default class SceneManager {
   private scenes = new Map<SceneName, ManagedScene>();
   private currentName?: SceneName;
+  private busy = false; // true while a trip through the tunnel is running
 
+  private get current() {
+    return this.currentName ? this.scenes.get(this.currentName) : undefined;
+  }
+
+  // The scene the render loop should draw
   get active(): Scene | undefined {
-    return this.currentName && this.scenes.get(this.currentName)?.scene;
+    return this.current?.scene;
   }
 
   add(name: SceneName, managed: ManagedScene) {
-    // only the active scene should listen for input
-    managed.scene.detachControl();
     this.scenes.set(name, managed);
   }
 
   switchTo(name: SceneName) {
-    const next = this.scenes.get(name);
-    if (!next) throw new Error(`Unknown scene: ${name}`);
-
-    // hand input over from the old scene to the new one
-    if (this.currentName) {
-      const prev = this.scenes.get(this.currentName);
-      prev?.camera?.detachControl();
-      prev?.scene.detachControl();
-    }
-    next.scene.attachControl();
-    next.camera?.attachControl(true);
-
+    if (!this.scenes.has(name)) throw new Error(`Unknown scene: ${name}`);
     this.currentName = name;
+  }
 
-    // anything that should happen on entering a scene (reset score, play audio, etc.)
+  // Call once per frame, before rendering. Checks whether the car is inside the tunnel's trigger box.
+  update() {
+    const current = this.current;
+    if (!current || this.busy) return;
+
+    const position = current.carPosition();
+    if (!position) return; // no car in this scene right now
+
+    const inside = current.portal.trigger.intersectsPoint(position);
+    if (!inside) {
+      current.armed = true; // the car has left the box, so the next entry counts
+    } else if (current.armed) {
+      this.travel(current).catch(console.error);
+    }
+  }
+
+  // Fade out, rebuild the car in the other scene, switch, fade in
+  private async travel(from: ManagedScene) {
+    const to = this.scenes.get(from.portal.leadsTo);
+    if (!to) return;
+
+    this.busy = true;
+
+    // Remember how fast the car was going. Reversing through is equal to 0 speed
+    const state = from.carState();
+    const arriving = {
+      motorSpeed: Math.max(0, state.motorSpeed),
+      forwardSpeed: Math.max(0, state.forwardSpeed),
+    };
+
+    await from.fade.to(1, 300);
+    from.removeCar();
+
+    // The new car appears in the middle of the other scene's tunnel, facing out, already moving.
+    // Doing this while the screen is black means the player never sees the car pop into existence.
+    to.spawnCar(to.portal.exitPose, arriving);
+    to.armed = false; //  disarms the trigger box (ignored until the car has driven out of the trigger box).
+    to.fade.set(1);
+    this.switchTo(from.portal.leadsTo);
+
+    await to.fade.to(0, 300);
+
+    this.busy = false;
   }
 }

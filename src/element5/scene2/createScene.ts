@@ -1,35 +1,16 @@
-import {
-  Scene,
-  Engine,
-  ArcRotateCamera,
-  Vector3,
-  HemisphericLight,
-  Color4,
-} from "@babylonjs/core";
-import createSwitchUi from "../createSwitchUi";
-import type { SceneName } from "../sceneManager";
+import { Color3, Color4 } from "@babylonjs/core";
+import type { Engine } from "@babylonjs/core";
+import createDrivingScene from "../createDriveScene";
+import type { Input, ManagedScene } from "../interfaces";
 
-export default function createScene(
-  engine: Engine,
-  goTo: (name: SceneName) => void
-) {
-  const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.25, 0.08, 0.08, 1); // placeholder: different colour from scene 1
+export default async function createScene(engine: Engine, input: Input): Promise<ManagedScene> {
+  const managed = await createDrivingScene(engine, input, {
+    clearColor: new Color4(0.25, 0.08, 0.08, 1),
+    leadsTo: "scene1",
+    // No start car: the car only exists here after it has driven through scene 1's tunnel
+  });
 
-  const camera = new ArcRotateCamera(
-    "cam2",
-    -Math.PI / 2,
-    Math.PI / 3,
-    12,
-    Vector3.Zero(),
-    scene
-  );
-  new HemisphericLight("light2", new Vector3(0, 1, 0), scene);
+  const { scene } = managed;
 
-  // GUI switch button (placeholder)
-  createSwitchUi(scene, "Back to Scene 1", () => goTo("scene1"));
-
-  // TODO: add this scene's content.
-
-  return { scene, camera };
+  return managed;
 }

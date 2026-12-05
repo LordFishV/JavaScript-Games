@@ -59,8 +59,7 @@ export default function createMenu(
     }
   }
 
-  // A button that toggles audio. Browsers only allow audio after a click,
-  // which is why audio.toggle() is called from a button press.
+  // Create the audio button the enables or dissables the audio
   function makeAudioButton(name: string, width?: string) {
     const button = makeButton(name, audioLabel(), width);
     button.onPointerUpObservable.add(async () => {
@@ -93,7 +92,7 @@ export default function createMenu(
   const hudUi = AdvancedDynamicTexture.CreateFullscreenUI("hudUi", true, scene);
 
   const hudRoot = new Rectangle("hudRoot");
-  hudRoot.width = "100%";
+  hudRoot.width = "100%"; // 100% for fullscreen
   hudRoot.height = "100%";
   hudRoot.thickness = 0;
   hudRoot.isVisible = false; // hidden until Start is pressed
@@ -108,7 +107,7 @@ export default function createMenu(
   timePanel.top = "20px";
   hudRoot.addControl(timePanel);
 
-  const speedText = makeText("speedText", "Time: 1.0x", 28, "38px"); // the signed value
+  const speedText = makeText("speedText", "Time: 1.0x", 28, "38px"); // the signed speed value
   const directionText = makeText("directionText", ">> Forward", 20, "28px"); // forward / reverse / paused
   timePanel.addControl(speedText);
   timePanel.addControl(directionText);
@@ -162,7 +161,7 @@ export default function createMenu(
   // unless the displayed text would actually change.
   let lastLabel = "";
 
-    // Turns a number of simulated seconds per second into something readable: "1.0 day / s"
+  // Turns a number of simulated seconds per second into something readable: "1.0 day / s"
   const UNITS: [number, string][] = [
     [31557600, "yr"], [2629800, "month"], [604800, "wk"],
     [86400, "day"], [3600, "hr"], [60, "min"], [1, "s"],
@@ -186,12 +185,13 @@ export default function createMenu(
     if (label === lastLabel) return;
     lastLabel = label;
 
+    // set the accual text and colour of the UI elements
     const colour = paused ? "#9ca3af" : value > 0 ? "#4ade80" : "#fb923c";
     speedText.text = paused ? "Paused" : `${value < 0 ? "-" : ""}${rate}`;
     directionText.text = `${paused ? "||" : value > 0 ? ">>" : "<<"} ${direction}`;
     directionText.color = colour;
 
-    // log scale: the range is now 1 to 320,000,000
+    // log scale: range is now 1 to 320,000,000
     const magnitude = Math.log10(1 + Math.abs(value)) / Math.log10(1 + MAX_TIME_SCALE);
     const width = magnitude * BAR_HALF;
     fill.width = `${width}px`;
@@ -202,19 +202,19 @@ export default function createMenu(
   // ---------- Main Menu ----------
   const menuUi = AdvancedDynamicTexture.CreateFullscreenUI("menuUi", true, scene);
 
-  const backdrop = new Rectangle("backdrop"); // dark overlay covering the whole screen
+  const backdrop = new Rectangle("backdrop"); // a dark overlay covering the whole screen
   backdrop.width = "100%";
   backdrop.height = "100%";
   backdrop.thickness = 0;
   backdrop.background = "rgba(10, 15, 30, 0.85)";
-  backdrop.isPointerBlocker = true; // clicks must not reach the 3D scene underneath
+  backdrop.isPointerBlocker = true; // prevents clicks from reaching the 3D scene underneath
   menuUi.addControl(backdrop);
 
   const panel = new StackPanel("menuPanel"); // the column of title and buttons
   panel.width = "400px";
   backdrop.addControl(panel);
 
-  const title = new TextBlock("title", "Solar System"); // TODO: your own title
+  const title = new TextBlock("title", "Solar System");
   title.color = "white";
   title.fontSize = 36;
   title.height = "80px";

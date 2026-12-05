@@ -1,41 +1,26 @@
-import {
-  Scene,
-  Engine,
-  ArcRotateCamera,
-  Vector3,
-  HemisphericLight,
-  Color4,
-} from "@babylonjs/core";
-import createSwitchUi from "../createSwitchUi";
-import type { SceneName } from "../sceneManager";
+import { Color3, Color4, Vector3 } from "@babylonjs/core";
+import type { Engine } from "@babylonjs/core";
+import createDrivingScene, { CAR, WORLD } from "../createDriveScene";
+import type { Input, ManagedScene } from "../interfaces";
 
-export default function createScene(
-  engine: Engine,
-  goTo: (name: SceneName) => void
-) {
-  const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.05, 0.1, 0.25, 1); // placeholder: replace with own background
+export default async function createScene(engine: Engine, input: Input): Promise<ManagedScene> {
+  const managed = await createDrivingScene(engine, input, {
+    clearColor: new Color4(0.05, 0.1, 0.25, 1), // placeholder: replace with your own sky or background
+    groundTint: new Color3(0.8, 0.9, 1),
+    leadsTo: "scene2",
+    // Scene 1 starts with the car near the south wall, facing the tunnel in the north wall
+    startCar: {
+      position: new Vector3(0, WORLD.groundY + CAR.spawnHeight, -200),
+      heading: 0,
+    },
+  });
 
-  const camera = new ArcRotateCamera(
-    "cam1",
-    -Math.PI / 2,
-    Math.PI / 3,
-    12,
-    Vector3.Zero(),
-    scene
-  );
-  new HemisphericLight("light1", new Vector3(0, 1, 0), scene);
+  const { scene } = managed;
 
-  // GUI switch button (placeholder)
-  createSwitchUi(scene, "Go to Scene 2", () => goTo("scene2"));
+  // TODO: scene 1's world: scenery, textures, lighting and shadows, props, a skybox
+  // TODO: something to do on the way to the tunnel: obstacles, ramps, collectibles, a goal
+  // TODO: a GUI element that reacts to events (speed, score, which scene you are in)
+  // TODO: audio: ambient sound, engine sound that follows the speed, a sound for the tunnel
 
-  // TODO: add meshes, textures, lighting and shadows
-  // TODO: add animation / motion
-  // TODO: add physics and a player (techniques from Elements 1 to 4)
-  // TODO: add game-like aspects (goal, score, collectibles, enemies...)
-  // TODO: optional: switch scenes from a scene event instead of the button,
-  //       e.g. when the player touches a mesh or reaches a trigger area:
-  //       goTo("scene2");
-
-  return { scene, camera };
+  return managed;
 }

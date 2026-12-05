@@ -1,4 +1,5 @@
 // Made with AI, Only effects assets (textures, models and animations not code).
+// Improves the quality of assets, increases the load on hardware.
 
 import { copyFile, mkdir, mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";

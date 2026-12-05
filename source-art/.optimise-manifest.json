@@ -1,0 +1,236 @@
+{
+  "element1/earthalbedo.webp": {
+    "mtimeMs": 1796492808278.3945,
+    "size": 80342,
+    "outRel": "element1/earthalbedo.webp",
+    "tier": 5
+  },
+  "element1/earthcloud.webp": {
+    "mtimeMs": 1796492808297.4814,
+    "size": 579054,
+    "outRel": "element1/earthcloud.webp",
+    "tier": 5
+  },
+  "element1/earthcloudalbedo.webp": {
+    "mtimeMs": 1796492808316.0745,
+    "size": 579054,
+    "outRel": "element1/earthcloudalbedo.webp",
+    "tier": 5
+  },
+  "element1/earthnormal.png": {
+    "mtimeMs": 1796492808333.204,
+    "size": 298788,
+    "outRel": "element1/earthnormal.png",
+    "tier": 5
+  },
+  "element1/jupiteralbedo.webp": {
+    "mtimeMs": 1796492808349.3086,
+    "size": 328072,
+    "outRel": "element1/jupiteralbedo.webp",
+    "tier": 5
+  },
+  "element1/marsalbedo.webp": {
+    "mtimeMs": 1796492808368.469,
+    "size": 546960,
+    "outRel": "element1/marsalbedo.webp",
+    "tier": 5
+  },
+  "element1/mercuryalbedo.webp": {
+    "mtimeMs": 1796492808391.0876,
+    "size": 790666,
+    "outRel": "element1/mercuryalbedo.webp",
+    "tier": 5
+  },
+  "element1/moonalbedo.webp": {
+    "mtimeMs": 1796492808404.3977,
+    "size": 182680,
+    "outRel": "element1/moonalbedo.webp",
+    "tier": 5
+  },
+  "element1/moonnormal.png": {
+    "mtimeMs": 1796492808560.039,
+    "size": 9472171,
+    "outRel": "element1/moonnormal.png",
+    "tier": 5
+  },
+  "element1/neptunealbedo.webp": {
+    "mtimeMs": 1796492808572.0635,
+    "size": 85698,
+    "outRel": "element1/neptunealbedo.webp",
+    "tier": 5
+  },
+  "element1/saturnalbedo.webp": {
+    "mtimeMs": 1796492808584.0007,
+    "size": 96582,
+    "outRel": "element1/saturnalbedo.webp",
+    "tier": 5
+  },
+  "element1/sky360stars.webp": {
+    "mtimeMs": 1796492808598.5066,
+    "size": 268512,
+    "outRel": "element1/sky360stars.webp",
+    "tier": 5
+  },
+  "element1/sunalbedo.webp": {
+    "mtimeMs": 1796492808618.0957,
+    "size": 660228,
+    "outRel": "element1/sunalbedo.webp",
+    "tier": 5
+  },
+  "element1/uranusalbedo.webp": {
+    "mtimeMs": 1796492808628.135,
+    "size": 18970,
+    "outRel": "element1/uranusalbedo.webp",
+    "tier": 5
+  },
+  "element1/venusalbedo.webp": {
+    "mtimeMs": 1796492808640.1355,
+    "size": 122070,
+    "outRel": "element1/venusalbedo.webp",
+    "tier": 5
+  },
+  "element2/colour.webp": {
+    "mtimeMs": 1796492808664.666,
+    "size": 325284,
+    "outRel": "element2/colour.webp",
+    "tier": 5
+  },
+  "element2/heightmap.png": {
+    "mtimeMs": 1796492808691.5403,
+    "size": 1062767,
+    "outRel": "element2/heightmap.png",
+    "tier": 5
+  },
+  "element2/horse.glb": {
+    "mtimeMs": 1796492808727.1548,
+    "size": 1352324,
+    "outRel": "element2/horse.glb",
+    "tier": 5
+  },
+  "element2/house.glb": {
+    "mtimeMs": 1796492808758.2578,
+    "size": 1126040,
+    "outRel": "element2/house.glb",
+    "tier": 5
+  },
+  "element2/normalmap.webp": {
+    "mtimeMs": 1796492808793.0774,
+    "size": 1455260,
+    "outRel": "element2/normalmap.webp",
+    "tier": 5
+  },
+  "element2/rockaor.webp": {
+    "mtimeMs": 1796492808821.9375,
+    "size": 1214498,
+    "outRel": "element2/rockaor.webp",
+    "tier": 5
+  },
+  "element2/rockcolour.webp": {
+    "mtimeMs": 1796492808833.6636,
+    "size": 86350,
+    "outRel": "element2/rockcolour.webp",
+    "tier": 5
+  },
+  "element2/rocknormal.webp": {
+    "mtimeMs": 1796492808875.2717,
+    "size": 1819396,
+    "outRel": "element2/rocknormal.webp",
+    "tier": 5
+  },
+  "element2/sky360.hdr": {
+    "mtimeMs": 1796492808896.4822,
+    "size": 639202,
+    "outRel": "element2/sky360.hdr",
+    "tier": 5
+  },
+  "element2/tree.glb": {
+    "mtimeMs": 1796492808908.68,
+    "size": 84084,
+    "outRel": "element2/tree.glb",
+    "tier": 5
+  },
+  "element3/plankalbedo.webp": {
+    "mtimeMs": 1796492808935.0408,
+    "size": 324462,
+    "outRel": "element3/plankalbedo.webp",
+    "tier": 5
+  },
+  "element3/planknormal.png": {
+    "mtimeMs": 1796492809099.505,
+    "size": 9648837,
+    "outRel": "element3/planknormal.png",
+    "tier": 5
+  },
+  "element3/player.glb": {
+    "mtimeMs": 1796492809117.1,
+    "size": 498596,
+    "outRel": "element3/player.glb",
+    "tier": 5
+  },
+  "element4/ambient.mp3": {
+    "mtimeMs": 1796492809170.7136,
+    "size": 2267010,
+    "outRel": "element4/ambient.mp3",
+    "tier": 5
+  },
+  "element4/click.mp3": {
+    "mtimeMs": 1796492809181.2236,
+    "size": 12896,
+    "outRel": "element4/click.mp3",
+    "tier": 5
+  },
+  "element4/collect.mp3": {
+    "mtimeMs": 1796492809192.2246,
+    "size": 8554,
+    "outRel": "element4/collect.mp3",
+    "tier": 5
+  },
+  "element5/groundalbedo.webp": {
+    "mtimeMs": 1796492809220.9229,
+    "size": 554986,
+    "outRel": "element5/groundalbedo.webp",
+    "tier": 5
+  },
+  "element5/groundnormal.png": {
+    "mtimeMs": 1796492809621.4868,
+    "size": 23462007,
+    "outRel": "element5/groundnormal.png",
+    "tier": 5
+  },
+  "element5/tunnelalbedo.png": {
+    "mtimeMs": 1796492809774.2583,
+    "size": 7866432,
+    "outRel": "element5/tunnelalbedo.webp",
+    "tier": 5
+  },
+  "element5/tunnelnormal.png": {
+    "mtimeMs": 1796492810182.9668,
+    "size": 22743357,
+    "outRel": "element5/tunnelnormal.png",
+    "tier": 5
+  },
+  "element5/tyrealbedo.png": {
+    "mtimeMs": 1796492810217.2214,
+    "size": 961173,
+    "outRel": "element5/tyrealbedo.webp",
+    "tier": 5
+  },
+  "element5/wallalbedo.png": {
+    "mtimeMs": 1796492810337.4304,
+    "size": 6182067,
+    "outRel": "element5/wallalbedo.webp",
+    "tier": 5
+  },
+  "element5/wallnormal.png": {
+    "mtimeMs": 1796492810724.879,
+    "size": 23705357,
+    "outRel": "element5/wallnormal.png",
+    "tier": 5
+  },
+  "shared/babylonjs_logo.webp": {
+    "mtimeMs": 1796492810746.2817,
+    "size": 4262,
+    "outRel": "shared/babylonjs_logo.webp",
+    "tier": 5
+  }
+}
