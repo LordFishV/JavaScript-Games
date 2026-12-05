@@ -1,4 +1,4 @@
-import { Matrix, MeshBuilder, Vector3 } from "@babylonjs/core";
+import { Matrix, MeshBuilder, Vector3, LoadAssetContainerAsync } from "@babylonjs/core";
 import type {
   Mesh,
   Physics6DoFConstraint,
