@@ -45,8 +45,6 @@ The trip itself has five steps:
 
 ## How the car is built
 
-1. First off, we start with creating the accual meshes of the car (Frame, Wheels, Axel).
-
 ```ts
 export function createCar(
   scene: Scene,
@@ -88,8 +86,6 @@ export function createCar(
 }
 ```
 
-2. And then attach the axel to the frame and then apply physics to them nd the wheels.
-
 ```ts
   // ---------- Axles: Attach/Physics ----------
   // The order matters as a physics body starts from where its mesh is at the moment it is created
@@ -109,8 +105,6 @@ export function createCar(
   }
 ```
 
-3. Once that is done we attach everything to each other, building out the rest of the car.
-
 ```ts
 // ---------- Attach Wheel to Axle ----------
   const poweredA = createPoweredWheelJoint(scene, axle.fl, wheel.fl);
@@ -124,7 +118,6 @@ export function createCar(
   const mountA = attachAxleToFrame(scene, axle.rl.body, frameBody, false);
   const mountB = attachAxleToFrame(scene, axle.rr.body, frameBody, false);
 ```
-4. annd then we set the starting speed, which will either be 0 or the speed the car had in the last scene
 
 ```ts
 // ---------- Starting Speed ----------
@@ -151,6 +144,15 @@ export function createCar(
     },
   };
 ```
+
+The creation of the car has four steps:
+
+1. Creating the all meshes of the car (Frame, Wheels, Axel).
+2. Then attach the axel to the frame and then apply physics to it and the wheels.
+3. Then attach everything to each other, building out the rest of the car.
+4. Then set the starting speed.
+
+
 
 ### Design decisions
 
