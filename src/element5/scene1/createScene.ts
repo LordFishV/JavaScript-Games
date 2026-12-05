@@ -17,10 +17,5 @@ export default async function createScene(engine: Engine, input: Input): Promise
 
   const { scene } = managed;
 
-  // TODO: scene 1's world: scenery, textures, lighting and shadows, props, a skybox
-  // TODO: something to do on the way to the tunnel: obstacles, ramps, collectibles, a goal
-  // TODO: a GUI element that reacts to events (speed, score, which scene you are in)
-  // TODO: audio: ambient sound, engine sound that follows the speed, a sound for the tunnel
-
   return managed;
 }
