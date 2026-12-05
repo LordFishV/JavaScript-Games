@@ -23,7 +23,7 @@ canvas {
   animation: none;
 }
 
-/* Optional: turn the animation off for people who prefer reduced motion */
+/* turn the animation off for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

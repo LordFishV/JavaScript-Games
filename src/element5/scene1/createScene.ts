@@ -14,7 +14,7 @@ export default function createScene(
   goTo: (name: SceneName) => void
 ) {
   const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.05, 0.1, 0.25, 1); // placeholder: replace with your own background
+  scene.clearColor = new Color4(0.05, 0.1, 0.25, 1); // placeholder: replace with own background
 
   const camera = new ArcRotateCamera(
     "cam1",
@@ -29,7 +29,7 @@ export default function createScene(
   // GUI switch button (placeholder)
   createSwitchUi(scene, "Go to Scene 2", () => goTo("scene2"));
 
-  // TODO: add your meshes, textures, lighting and shadows
+  // TODO: add meshes, textures, lighting and shadows
   // TODO: add animation / motion
   // TODO: add physics and a player (techniques from Elements 1 to 4)
   // TODO: add game-like aspects (goal, score, collectibles, enemies...)

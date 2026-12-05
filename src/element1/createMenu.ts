@@ -26,10 +26,6 @@ export default function createMenu(
   // Every audio toggle button (menu and HUD) goes in here so their labels stay in sync
   const audioButtons: Button[] = [];
 
-  // ===================================================================
-  // 1. HELPERS
-  // ===================================================================
-
   // One place to style every button
   function makeButton(name: string, label: string, width = "220px") {
     const button = Button.CreateSimpleButton(name, label);
@@ -76,7 +72,7 @@ export default function createMenu(
     return button;
   }
 
-  // Fade a control's alpha to 0 or 1 over `ms` milliseconds.
+  // Fade a control's alpha to 0 or 1 over milliseconds.
   // It runs on delta time, so it takes the same time no matter the FPS.
   function fade(control: Control, to: 0 | 1, ms: number, done?: () => void) {
     const observer = scene.onBeforeRenderObservable.add(() => {
@@ -93,10 +89,7 @@ export default function createMenu(
     });
   }
 
-  // ===================================================================
-  // 2. HUD (shown during play)
-  //    Created BEFORE the menu so the menu is drawn on top of it.
-  // ===================================================================
+  // ---------- HUD ----------
   const hudUi = AdvancedDynamicTexture.CreateFullscreenUI("hudUi", true, scene);
 
   const hudRoot = new Rectangle("hudRoot");
@@ -106,8 +99,8 @@ export default function createMenu(
   hudRoot.isVisible = false; // hidden until Start is pressed
   hudUi.addControl(hudRoot);
 
-  // ---------- time readout (top left) ----------
-  const timePanel = new StackPanel("timePanel"); // stacks its children vertically
+  // ---------- time readout ----------
+  const timePanel = new StackPanel("timePanel");
   timePanel.width = "260px";
   timePanel.horizontalAlignment = Control.HORIZONTAL_ALIGNMENT_LEFT;
   timePanel.verticalAlignment = Control.VERTICAL_ALIGNMENT_TOP;
@@ -120,7 +113,7 @@ export default function createMenu(
   timePanel.addControl(speedText);
   timePanel.addControl(directionText);
 
-  // Bar: the centre means "stopped". The fill grows right for forward and left for reverse.
+  // ---------- Time Traversal Bar ----------
   const BAR_HALF = 120; // half the track width in pixels
 
   const barHolder = new Rectangle("barHolder");
@@ -129,14 +122,14 @@ export default function createMenu(
   barHolder.thickness = 0;
   timePanel.addControl(barHolder);
 
-  const track = new Rectangle("track"); // the faint line behind the fill
+  const track = new Rectangle("track"); // a faint line behind the fill
   track.width = "240px";
   track.height = "10px";
   track.thickness = 0;
   track.background = "rgba(255, 255, 255, 0.2)";
   barHolder.addControl(track);
 
-  const fill = new Rectangle("fill"); // the coloured part that grows
+  const fill = new Rectangle("fill"); // the coloured part
   fill.height = "10px";
   fill.width = "0px";
   fill.thickness = 0;
@@ -149,13 +142,13 @@ export default function createMenu(
   centreTick.background = "white";
   barHolder.addControl(centreTick);
 
-  const hint = makeText("hint", "A: slower / reverse    D: faster", 14, "22px");
+  const hint = makeText("hint", "A: slower / reverse    D: faster / forward", 14, "22px");
   hint.color = "rgba(255, 255, 255, 0.6)";
   timePanel.addControl(hint);
 
   // TODO: add a "selected planet" readout and a "click a planet to focus" hint here
 
-  // ---------- audio button (top right) ----------
+  // ---------- audio button ----------
   const hudAudioButton = makeAudioButton("hudAudio", "160px");
   hudAudioButton.height = "40px";
   hudAudioButton.fontSize = 16;
@@ -206,9 +199,7 @@ export default function createMenu(
     fill.background = colour;
   }
 
-  // ===================================================================
-  // 3. MAIN MENU (shown first)
-  // ===================================================================
+  // ---------- Main Menu ----------
   const menuUi = AdvancedDynamicTexture.CreateFullscreenUI("menuUi", true, scene);
 
   const backdrop = new Rectangle("backdrop"); // dark overlay covering the whole screen
@@ -247,8 +238,5 @@ export default function createMenu(
 
   panel.addControl(makeAudioButton("menuAudio"));
 
-  // ===================================================================
-  // 4. PUBLIC API
-  // ===================================================================
   return { setTimeScale };
 }

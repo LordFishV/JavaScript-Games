@@ -20,7 +20,7 @@ export default function createSwitchUi(
   button.onPointerUpObservable.add(onClick);
   ui.addControl(button);
 
-  // TODO: add your own GUI controls here (score, instructions, menus...)
+  // TODO: add GUI controls here (score, instructions, menus...)
 
   return { ui, button };
 }

@@ -16,7 +16,7 @@ const CAPSULE_RADIUS = 0.5;
 const MODEL_SCALE = 1; // TODO: tune so the character matches the capsule's size
 
 export default async function createPlayer(scene: Scene, name: string) {
-  // 1. invisible capsule for Havok simulation
+  // invisible capsule for Havok simulation
   const holder = MeshBuilder.CreateCapsule(
     name,
     { height: CAPSULE_HEIGHT, radius: CAPSULE_RADIUS },

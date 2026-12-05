@@ -4,7 +4,7 @@ export type SceneName = "scene1" | "scene2";
 
 export interface ManagedScene {
   scene: Scene;
-  camera?: Camera; // optional: set this if the scene has a camera you control
+  camera?: Camera; // set only if the scene has a camera the player controls
 }
 
 export default class SceneManager {
@@ -36,6 +36,6 @@ export default class SceneManager {
 
     this.currentName = name;
 
-    // TODO: anything that should happen on entering a scene (reset score, play audio, etc.)
+    // anything that should happen on entering a scene (reset score, play audio, etc.)
   }
 }

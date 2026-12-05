@@ -98,7 +98,7 @@ export default function createMenu(
   hudAudioButton.top = "20px";
   hudRoot.addControl(hudAudioButton);
 
-  // ---------- main menu ----------
+  // ---------- Main Menu ----------
   const menuUi = AdvancedDynamicTexture.CreateFullscreenUI("menuUi", true, scene);
 
   const backdrop = new Rectangle("backdrop");
@@ -135,7 +135,6 @@ export default function createMenu(
 
   panel.addControl(makeAudioButton("menuAudio"));
 
-  // ---------- public API ----------
   return {
     setScore(score: number) {
       scoreText.text = `Score: ${score}`;

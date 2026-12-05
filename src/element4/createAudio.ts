@@ -1,5 +1,4 @@
 import { CreateAudioEngineAsync, CreateSoundAsync } from "@babylonjs/core";
-import type { StaticSound } from "@babylonjs/core";
 import { assetUrl } from "../shared/assetUrl";
 
 export type SfxName = "click" | "collect";

@@ -29,8 +29,7 @@ export default function createScene(
   // GUI switch button (placeholder)
   createSwitchUi(scene, "Back to Scene 1", () => goTo("scene1"));
 
-  // TODO: add this scene's content. It should look and play differently from scene 1
-  // TODO: use the techniques explored in the module (see the TODOs in scene 1)
+  // TODO: add this scene's content.
 
   return { scene, camera };
 }

@@ -8,7 +8,7 @@ import { assetUrl } from "../shared/assetUrl";
 import createInput from "../shared/createInput";
 import createMenu from "./createMenu";
 import { orbitDays, spinHours, tidallyLocked, MAX_TIME_SCALE, START_TIME_SCALE, TWO_PI_RADIANS } from "./realTime";
-import type { AudioManager } from "../element4/createAudio"; // must match the import path in createMenu.ts
+import type { AudioManager } from "../element4/createAudio";
 import type { CelestialBody } from "./interfaces";
 
 // Distance from the sun's centre to its surface, in scene units.
@@ -19,9 +19,7 @@ const MAX_CAMERA_RADIUS = 900;
 export default async function createScene(engine: Engine, audio: AudioManager) {
   const scene = new Scene(engine);
 
-  // ===================================================================
-  // CAMERA
-  // ===================================================================
+// ---------- Camera ----------
   const camera = new ArcRotateCamera("cam", -Math.PI / 2, Math.PI / 3, 200, Vector3.Zero(), scene);
   camera.lowerRadiusLimit = 0;
   camera.upperRadiusLimit = MAX_CAMERA_RADIUS;
@@ -29,17 +27,14 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
   camera.maxZ = 20000;  // large enough that the 10000-size sky dome never gets clipped
   camera.wheelDeltaPercentage = 0.01; // each notch changes the distance by 1%; replaces wheelPrecision when non-zero
 
-  // ===================================================================
-  // THE SUN
-  // ===================================================================
+// ---------- The Sun ----------
   // Every body hangs off this root node, so you can move or scale the whole system at once
   const root = new TransformNode("solarSystem", scene);
   const sun = createBody(scene, {
     name: "sun", diameter: 218.234, distance: 0, orbitSpeed: 0, spinSpeed: spinHours(25.05 * 24), parent: root, isStar: true,  hasEmissive: true, meshResolution: 128,
   });
 
-  // ===================================================================
-  // LIGHTS
+  // ---------- Lighting ----------
   // A single directional light points one way for the whole scene, so it can't light
   // every planet correctly. So there are two sun lights with different jobs:
   //   sunPoint : a point light at the sun's centre. Lights every body from the sun's real position.
@@ -65,9 +60,8 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
   ambientLight.groundColor = new Color3(0.2, 0.25, 0.4); // faint bounce fill on the shadow side
   ambientLight.specular = Color3.Black();                // stops fake highlights on the dark side
 
-  // ===================================================================
-  // SKY DOME (360 degree star background)
-  // ===================================================================
+
+// ---------- Sky Dome ----------
   new PhotoDome(
     "sky",
     assetUrl("assets/element1/sky360stars.webp"),
@@ -75,10 +69,8 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     scene
   );
 
-  // ===================================================================
-  // PLANETS
+  // ---------- Planets ----------
   // distance = SUN_RADIUS + distance from the sun's surface. Speeds are radians per second.
-  // ===================================================================
   const bodies: CelestialBody[] = [sun];
 
   const mercury = createBody(scene, {
@@ -106,8 +98,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     name: "neptune", diameter: 7.729, distance: SUN_RADIUS + 450.7, orbitSpeed: orbitDays(60182), spinSpeed: spinHours(16.11), parent: sun.anchor, meshResolution: 64,
   });
 
-  // ===================================================================
-  // MOONS
+  // ---------- Moons ----------
   // All moons share the "moon" texture as a placeholder. Each one is parented to its planet's
   // anchor, so it orbits the planet and travels with it around the sun.
   // Moon spin speed matches its orbit speed, so the same face always points at its planet.
@@ -150,9 +141,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     neptune, triton
   );
 
-  // ===================================================================
-  // FOCUS: which planet system the shadow light is aimed at
-  // ===================================================================
+  // Focus is the planet the shadow light is aimed at
   let focus: CelestialBody = earth; // the system lit by the directional light at the start
 
   // A planet is its own host. A moon's host is the planet it orbits.
@@ -173,12 +162,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
   }
   focusLighting();
 
-  // TODO: axial tilt: add another TransformNode between anchor and mesh and rotate it on z
-  // TODO: optional extras: orbit rings.
-
-  // ===================================================================
-  // SHADOWS
-  // ===================================================================
+  // ---------- Shadows ----------
   const shadowGenerator = new ShadowGenerator(2048, sunLight);
   shadowGenerator.usePercentageCloserFiltering = true;
   shadowGenerator.filteringQuality = ShadowGenerator.QUALITY_HIGH;
@@ -196,9 +180,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     body.groundMesh.receiveShadows = true;
   }
 
-  // ===================================================================
-  // MENU (Start screen + HUD)
-  // ===================================================================
+  // Menu (Start screen + HUD)
   let started = false;
 
   const menu = createMenu(scene, audio, () => {
@@ -206,9 +188,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     camera.attachControl(true);
   });
 
-  // ===================================================================
-  // CLICK TO FOCUS A PLANET
-  // ===================================================================
+  // ---------- Click Focus on Planet ----------
   const input = createInput(scene);
   let prevSunAngle: number | null = null; // where the host planet was around the sun last frame
 
@@ -229,7 +209,6 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
       focusLighting();
 
       // Start on the sunlit side, with the sun behind the camera.
-      // Delete these three lines if you'd rather keep your current viewing angle.
       const toSun = sun.groundMesh.getAbsolutePosition()
         .subtract(clickedBody.groundMesh.getAbsolutePosition());
       camera.alpha = Math.atan2(toSun.z, toSun.x);
@@ -242,9 +221,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     camera.radius = Math.max(radius * 4, radius * 1.5 + 0.005);
   });
 
-  // ===================================================================
-  // RUNS EVERY FRAME
-  // ===================================================================
+  // ---------- Runs Every Frame ----------
   let timeScale = START_TIME_SCALE;
   let paused = false;
   let savedTimeScale = START_TIME_SCALE;
@@ -265,7 +242,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
   scene.onBeforeRenderObservable.add(() => {
     const deltaTime = scene.getEngine().getDeltaTime() / 1000; // seconds since the last frame
 
-        // 1. Change the time scale. A = slower, D = faster, Space = pause, R = back to real time.
+    // 1. Change the time scale. A = slower, D = faster, Space = pause, R = back to real time.
     //    The step grows with the current speed, so it takes a similar time to go from 1x to 1 hour/s as from 1 day/s to 1 year/s.
     if (started) {
       const adaptiveStep = Math.max(1, Math.abs(timeScale) * 1.5) * deltaTime;
@@ -294,7 +271,7 @@ export default async function createScene(engine: Engine, audio: AudioManager) {
     }
     menu.setTimeScale(timeScale);
 
-    // 2. Move every body. The angle is wrapped to one turn, because very large angles lose precision as 32-bit floats.
+    // 2. Move every body. The angle is wrapped to one turn, because very large angles lose precision.
     for (const body of bodies) {
       const orbit = body.orbitPivot.rotation.y + body.orbitSpeed * deltaTime * timeScale;
       body.orbitPivot.rotation.y = orbit % TWO_PI_RADIANS;

@@ -19,7 +19,7 @@ export default function createScene(engine: Engine, audio: AudioManager) {
   new HemisphericLight("light", new Vector3(0, 1, 0), scene);
   MeshBuilder.CreateGround("ground", { width: 12, height: 12 }, scene);
 
-  // collectibles
+  // ---------- Collectables ----------
   for (let i = 0; i < 5; i++) {
     const coin = MeshBuilder.CreateSphere("coin" + i, { diameter: 1 }, scene);
     coin.position.set(i * 2 - 4, 0.5, 0);

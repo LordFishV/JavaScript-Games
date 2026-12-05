@@ -1,6 +1,6 @@
 import "../shared/site";
 import createEngine from "../shared/createEngine";
-import createAudio from "../element4/createAudio"; // same path createMenu.ts and createScene.ts use
+import createAudio from "../element4/createAudio";
 import createScene from "./createScene";
 
 async function main() {

@@ -32,7 +32,7 @@ export default function createBody(scene: Scene, info: BodyOptions): CelestialBo
   );
   groundMesh.parent = anchor;
 
-  // Ground Layer
+  // ---------- Ground Layer ----------
   const groundMaterial: StandardMaterial = info.isStar
     ? createStandardMaterial(scene, {
         name: info.name,
@@ -49,7 +49,7 @@ export default function createBody(scene: Scene, info: BodyOptions): CelestialBo
       hasEmissive: info.hasEmissive,
       textureType: ".webp", // Default for albedo & specular
       textureTypes: {
-      normal: ".png",     // Loads earthnormal.png instead of earthnormal.webp
+      normal: ".png",     // Loads normal.png instead of normal.webp
     },
     hasNormal: info.hasNormal,
     hasSpecular: info.hasSpecular,
@@ -67,6 +67,7 @@ export default function createBody(scene: Scene, info: BodyOptions): CelestialBo
     );
     cloudMesh.parent = anchor;
 
+    // ---------- Cloud Layer ----------
     const cloudMaterial = createStandardMaterial(scene, {
       name: `${info.name}cloud`,
       textureLocation: "assets/element1/",

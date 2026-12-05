@@ -16,7 +16,7 @@ import createInput from "../shared/createInput";
 import createPlayer from "./createPlayer";
 import createPhysicsObject from "./createPhysicsObject";
 
-// ---------- tuning values ----------
+// ---------- Tuning Values ----------
 const WALK_SPEED = 5;
 const RUN_SPEED = 10;
 const JUMP_SPEED = 10;  // The speed at which the character moves 
@@ -25,12 +25,6 @@ const GROUND_RAY_LENGTH = 1.2; // slightly longer than half the capsule height
 const BOX_LIFT = new Vector3(0, 1, 0);
 
 type PlayerState = "idle" | "walk" | "run" | "jump" | "falling";
-
-function pickState(grounded: boolean, moving: boolean, run: boolean, yVelocity: number): PlayerState {
-  if (!grounded) return yVelocity > 0 ? "jump" : "falling";
-  if (moving) return run ? "run" : "walk";
-  return "idle";
-}
 
 export default async function createScene(engine: Engine) {
   const scene = new Scene(engine);
@@ -50,7 +44,7 @@ export default async function createScene(engine: Engine) {
   camera.lockedTarget = player.holder; // camera follows the player
   camera.attachControl(true);
 
-  // ---------- physics objects ----------
+  // ---------- Physics Objects ----------
    const boxTypes: PhysicsObjectOptions[] = [
     { name: "plank", mass: 1 }
   ];
@@ -59,7 +53,7 @@ export default async function createScene(engine: Engine) {
     createPhysicsObject(scene, boxTypes[i % boxTypes.length])
   );
 
-// ---------- animations ----------
+// ---------- Animations ----------
 const find = (word: string) =>
   player.animationGroups.find((g) => g.name.toLowerCase().includes(word));
 
@@ -71,8 +65,14 @@ const animations: Record<PlayerState, AnimationGroup | undefined> = {
   falling:  find("clone of fall"),
 };
 
-// ---------- player state ----------
+// ---------- Player State ----------
 let currentState: PlayerState | "" = "";
+
+function pickState(grounded: boolean, moving: boolean, run: boolean, yVelocity: number): PlayerState {
+  if (!grounded) return yVelocity > 0 ? "jump" : "falling";
+  if (moving) return run ? "run" : "walk";
+  return "idle";
+}
 
 function setState(next: PlayerState) {
   if (next === currentState) return;
@@ -85,7 +85,7 @@ function setState(next: PlayerState) {
 
   const groundRay = new Ray(Vector3.Zero(), Vector3.Down(), GROUND_RAY_LENGTH);
 
-  // ---------- runs every frame ----------
+  // ---------- Runs Every Frame ----------
   scene.onBeforeRenderObservable.add(() => {
     // direction, relative to the camera
     const x = (input.isDown("keyd") ? 1 : 0) - (input.isDown("keya") ? 1 : 0);
@@ -99,7 +99,7 @@ function setState(next: PlayerState) {
     const direction = right.scale(x).add(forward.scale(z)).normalize();
     const moving = direction.lengthSquared() > 0;
 
-    // movement
+    // ---------- Movement ----------
     const run = input.isDown("shiftleft");
     const speed = run ? RUN_SPEED : WALK_SPEED;
     const body = player.aggregate.body;
@@ -109,7 +109,8 @@ function setState(next: PlayerState) {
       new Vector3(direction.x * speed, velocity.y, direction.z * speed)
     );
 
-    // ground check (ray from the player, ignoring the player's own meshes)
+    // ---------- Ground Check ----------
+    // ray from the player, ignoring the player's own meshes)
     groundRay.origin.copyFrom(player.holder.position);
     const hit = scene.pickWithRay(
       groundRay,
@@ -117,7 +118,7 @@ function setState(next: PlayerState) {
     );
     const grounded = hit?.hit === true;
 
-    // jump
+    // ---------- Jump ----------
     const jumped = grounded && input.isDown("space");
     if (jumped) {
       body.setLinearVelocity(

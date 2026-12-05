@@ -5,7 +5,6 @@ import {
   Vector3,
   MeshBuilder,
   GroundMesh,
-  AbstractMesh,
   StandardMaterial,
   Texture,
   Color3,
@@ -27,10 +26,7 @@ export default function createEnvironmentScene(engine: Engine) {
     scene
   );
 
-
-  // ---------- Camera controlls (Mouse and Keyboard)
-
-  // Constrained camera
+    // ---------- Camera ----------
   const camera = new ArcRotateCamera(
     "cam",
     -Math.PI / 2,
@@ -46,7 +42,7 @@ export default function createEnvironmentScene(engine: Engine) {
   camera.upperBetaLimit = Math.PI / 2 - 0.05; // can't go below the horizon
   camera.panningSensibility = 0; // disables panning
 
-  // Lighting
+    // ---------- Lighting ----------
   const hemi = new HemisphericLight("hemi", new Vector3(0, 1, 0), scene);
   hemi.intensity = 0.5;
   const sun = new DirectionalLight("sun", new Vector3(-1, -2, -1), scene);
@@ -63,8 +59,7 @@ export default function createEnvironmentScene(engine: Engine) {
   terrainMat.specularColor = Color3.Black();
 
 
-  // ---------- Greate the ground using the heightmap found in assets/element2.
-
+  // ---------- Create Ground ----------
   const terrain = MeshBuilder.CreateGroundFromHeightMap(
     "terrain",
     assetUrl("assets/element2/heightmap.png"),
@@ -88,16 +83,15 @@ export default function createEnvironmentScene(engine: Engine) {
   return { scene, camera, terrain };
 }
 
-// ---------- Spawn srea of all objects in level (not including terrain) 
-
-// Returns the world-space area trees may spawn in, kept away from the edges
-function getSpawnArea(terrain: GroundMesh) {
+  // ---------- Object Spawn Area ----------
+  // Returns the world-space area trees may spawn in, kept away from the edges
+  function getSpawnArea(terrain: GroundMesh) {
   terrain.computeWorldMatrix(true); // make sure any scaling is applied first
   const { minimumWorld: min, maximumWorld: max } =
     terrain.getBoundingInfo().boundingBox;
 
-  const marginX = (max.x - min.x) * 0.1; // keep 10% in from each edge
-  const marginZ = (max.z - min.z) * 0.1;
+  const marginX = (max.x - min.x) * 0.01; // keep 1% in from each edge
+  const marginZ = (max.z - min.z) * 0.01;
 
   return {
     minX: min.x + marginX,
@@ -110,8 +104,7 @@ function getSpawnArea(terrain: GroundMesh) {
 const randomBetween = (a: number, b: number) => a + Math.random() * (b - a);
 
 
-// ---------- Scatter objects on the terrain
-
+// ---------- Scatter Objects ----------
 async function scatterObject(
   scene: Scene,
   terrain: GroundMesh,
@@ -142,10 +135,4 @@ async function scatterObject(
 
     visual.scaling.setAll((0.8 + Math.random() * 0.4) * sizeFactor);
   }
-}
-
-// place a mesh object onto the serface of the terrain
-function place(mesh: AbstractMesh, terrain: GroundMesh, xPosition: number, zPosition: number) {
-  const yPosition = terrain.getHeightAtCoordinates(xPosition, zPosition);
-  mesh.position.set(xPosition, yPosition + 1, zPosition);
 }
